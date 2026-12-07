@@ -23,7 +23,8 @@ export default function ServicesSection({ onOpenConsultation }: ServicesSectionP
           {SERVICES.map((service) => (
             <div
               key={service.id}
-              className="layered-card-section-card-sticky-wrapper"
+              id={service.id}
+              className="layered-card-section-card-sticky-wrapper scroll-mt-28"
               style={{ zIndex: service.zIndex, top: service.stickyTop }}
             >
               <div className={`layered-card ${service.cardClass} w-full`}>

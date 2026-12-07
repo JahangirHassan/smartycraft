@@ -31,6 +31,9 @@ function CaseStudyCard({
           loading="lazy"
           className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
           src={item.image}
+          onError={(e) => {
+            e.currentTarget.src = item.fallbackImage;
+          }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
         <div
@@ -90,10 +93,10 @@ export default function CaseStudiesSection({ onSelectCaseStudy }: CaseStudiesSec
 
             <div className="flex flex-col items-center justify-center text-center p-6 sm:p-8 h-[250px] sm:h-[270px] lg:h-[290px] rounded-xl border border-zinc-200/80 bg-white/60">
               <span className="font-heading font-black text-5xl sm:text-6xl lg:text-7xl text-slate-950 tracking-tight leading-none">
-                40+
+                50+
               </span>
               <h4 className="font-heading font-bold text-xl sm:text-2xl text-slate-950 mt-2 sm:mt-3">
-                Projects Delivered
+                Products Delivered
               </h4>
               <p className="font-body text-xs sm:text-sm text-zinc-600 max-w-[280px] mx-auto mt-2 leading-relaxed">
                 See how we turn ideas into scalable digital products

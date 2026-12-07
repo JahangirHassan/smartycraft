@@ -6,6 +6,13 @@ export type CaseStudyKey =
   | "mousewait"
   | "voip";
 
+export type SocialIconKey =
+  | "facebook"
+  | "linkedin"
+  | "x"
+  | "instagram"
+  | "youtube";
+
 export interface ServiceItem {
   id: string;
   badge: string;
@@ -41,6 +48,7 @@ export interface CaseStudyItem {
   category: string;
   headline: string;
   image: string;
+  fallbackImage: string;
   summary: string;
   metrics: { value: string; label: string }[];
   tags: string[];
@@ -55,8 +63,10 @@ export interface TestimonialItem {
   author: string;
   role: string;
   image: string;
+  fallbackImage: string;
   alt: string;
   caseStudyKey: CaseStudyKey;
+  tags: string[];
 }
 
 export interface BlogArticle {
@@ -65,6 +75,19 @@ export interface BlogArticle {
   title: string;
   excerpt: string;
   image: string;
+  fallbackImage: string;
+}
+
+export interface FooterServiceLink {
+  label: string;
+  href: string;
+  topic?: string;
+}
+
+export interface SocialLinkItem {
+  name: string;
+  href: string;
+  icon: SocialIconKey;
 }
 
 export const NAV_LINKS = [
@@ -83,6 +106,10 @@ export const CONSULTATION_TOPICS = [
   "Mobile App Development",
   "UI/UX Design",
   "E-Commerce Solutions",
+  "Cloud & DevOps",
+  "ERP & Enterprise Systems",
+  "FinTech & Digital Banking",
+  "CRM & Workflow Automation",
 ];
 
 export const SERVICES: ServiceItem[] = [
@@ -93,7 +120,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "We deliver cutting-edge AI solutions that transform complex data into actionable intelligence.",
     tags: ["Custom ML Models", "Generative AI Pipelines", "Predictive Analytics"],
-    ctaLabel: "Learn About AI & Machine",
+    ctaLabel: "Learn About AI & Machine Learning",
     consultationTopic: "AI & Machine Learning",
     image:
       "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=85",
@@ -117,7 +144,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "High-performance, secure, and scalable web solutions tailored to your business needs.",
     tags: ["Full-Stack Web Apps", "Headless Micro-Frontends", "Multi-Tenant SaaS"],
-    ctaLabel: "Learn About Web",
+    ctaLabel: "Learn About Web Development",
     consultationTopic: "Web Development",
     image:
       "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=85",
@@ -145,7 +172,7 @@ export const SERVICES: ServiceItem[] = [
       "Native Android (Kotlin)",
       "Cross-Platform (Flutter / React Native)",
     ],
-    ctaLabel: "Learn About Mobile App",
+    ctaLabel: "Learn About Mobile App Development",
     consultationTopic: "Mobile App Development",
     image:
       "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=85",
@@ -165,11 +192,11 @@ export const SERVICES: ServiceItem[] = [
   {
     id: "ui-ux",
     badge: "Human-Centered Design",
-    title: "UI/UX Designer",
+    title: "UI/UX Design",
     description:
       "Human-centered design that balances aesthetic beauty with functional clarity.",
     tags: ["Design Systems", "High-Fidelity Prototypes", "User Journey Maps"],
-    ctaLabel: "Learn About UI/UX",
+    ctaLabel: "Learn About UI/UX Design",
     consultationTopic: "UI/UX Design",
     image:
       "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1200&q=85",
@@ -189,7 +216,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: "ecommerce",
     badge: "Modern Commerce",
-    title: "E-Commerce Solution",
+    title: "E-Commerce Solutions",
     description:
       "Scalable e-commerce platforms and headless storefronts engineered for high conversion.",
     tags: [
@@ -197,12 +224,12 @@ export const SERVICES: ServiceItem[] = [
       "Custom Shopify Plus Themes",
       "Multi-Currency Gateways",
     ],
-    ctaLabel: "Learn About E-Commerce",
+    ctaLabel: "Learn About E-Commerce Solutions",
     consultationTopic: "E-Commerce Solutions",
     image:
       "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=85",
     fallbackImage:
-      "https://placehold.co/900x700/ffffff/0f172a?text=E-Commerce+Solution",
+      "https://placehold.co/900x700/ffffff/0f172a?text=E-Commerce+Solutions",
     stickyTop: "10.5rem",
     zIndex: 5,
     cardClass: "bg-[#ffffff] text-slate-950 border border-zinc-200/90",
@@ -232,6 +259,8 @@ export const CASE_STUDIES: Record<CaseStudyKey, CaseStudyItem> = {
     headline: "AI-curated social discovery & real-time content streaming",
     image:
       "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1000&q=85",
+    fallbackImage:
+      "https://placehold.co/1000x800/0f172a/38bdf8?text=Vibeo+Case+Study",
     summary:
       "We partnered with Vibeo to architect a low-latency video discovery and creator monetization ecosystem powered by real-time behavioral recommendation models.",
     metrics: [
@@ -252,6 +281,8 @@ export const CASE_STUDIES: Record<CaseStudyKey, CaseStudyItem> = {
     headline: "Automated enterprise call routing & live sentiment intelligence",
     image:
       "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85",
+    fallbackImage:
+      "https://placehold.co/1000x800/0f172a/34d399?text=NextCall+Case+Study",
     summary:
       "An intelligent cloud telephony suite featuring real-time speech-to-text transcription, automated lead scoring, and instant CRM webhook synchronization.",
     metrics: [
@@ -272,6 +303,8 @@ export const CASE_STUDIES: Record<CaseStudyKey, CaseStudyItem> = {
     headline: "Distributed workforce orchestration & sprint analytics",
     image:
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85",
+    fallbackImage:
+      "https://placehold.co/1000x700/0f172a/fbbf24?text=TeamSync+Case+Study",
     summary:
       "A unified workspace platform connecting engineering velocity metrics, async standups, and automated resource forecasting for distributed product organizations.",
     metrics: [
@@ -292,6 +325,8 @@ export const CASE_STUDIES: Record<CaseStudyKey, CaseStudyItem> = {
     headline: "Ultra-low latency global WebRTC voice infrastructure",
     image:
       "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=85",
+    fallbackImage:
+      "https://placehold.co/1000x700/0f172a/22d3ee?text=CloudVoice+Case+Study",
     summary:
       "Multi-region SIP trunking and programmable voice APIs engineered for global enterprise contact centers with zero-downtime failover.",
     metrics: [
@@ -312,6 +347,8 @@ export const CASE_STUDIES: Record<CaseStudyKey, CaseStudyItem> = {
     headline: "Real-time park wait predictions & 1M+ community engagement",
     image:
       "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=85",
+    fallbackImage:
+      "https://placehold.co/1000x800/0f172a/a78bfa?text=MouseWait+Case+Study",
     summary:
       "Crowdsourced live theme park telemetry, predictive wait-time modeling, and community social feeds serving over a million passionate park visitors.",
     metrics: [
@@ -332,6 +369,8 @@ export const CASE_STUDIES: Record<CaseStudyKey, CaseStudyItem> = {
     headline: "Automated hardware provisioning & multi-tier ERP portal",
     image:
       "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=85",
+    fallbackImage:
+      "https://placehold.co/1000x800/0f172a/38bdf8?text=VOIP+Distributor+Case+Study",
     summary:
       "A high-volume headless B2B commerce and zero-touch hardware provisioning portal integrated directly with warehouse ERP and carrier APIs.",
     metrics: [
@@ -355,63 +394,81 @@ export const TESTIMONIALS: TestimonialItem[] = [
     role: "VP of Engineering, CloudVoice",
     image:
       "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80",
+    fallbackImage:
+      "https://placehold.co/600x800/18181b/ffffff?text=CloudVoice",
     alt: "Team members collaborating around a computer",
     caseStudyKey: "cloudvoice",
+    tags: ["Cloud DevOps", "Global WebRTC"],
   },
   {
     id: 1,
     quote:
-      "Thoughtful questions. Clear communication. A shared focus on getting the details right.",
+      "Thoughtful questions. Clear communication. A shared focus on getting our real-time streaming experience right.",
     author: "Sarah Jenkins",
-    role: "Chief Product Officer, Fayvo Digital",
+    role: "Chief Product Officer, Vibeo",
     image:
       "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80",
+    fallbackImage:
+      "https://placehold.co/600x800/18181b/ffffff?text=Vibeo",
     alt: "Product design team review",
     caseStudyKey: "vibeo",
+    tags: ["AI Recommendations", "Edge Streaming"],
   },
   {
     id: 2,
     quote:
-      "The architectural precision and security standards SmartyCraft brought to our multi-tenant ledger systems were world-class. Our transaction latency dropped by over 60% with zero downtime.",
+      "SmartyCraft rebuilt our B2B commerce and zero-touch provisioning portal with architectural precision. Order throughput doubled with seamless ERP sync.",
     author: "Marcus Vance",
-    role: "Head of Infrastructure, ApexFintech",
+    role: "Head of Infrastructure, VOIP Distributor",
     image:
       "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80",
+    fallbackImage:
+      "https://placehold.co/600x800/18181b/ffffff?text=VOIP+Distributor",
     alt: "Engineering leadership collaboration",
     caseStudyKey: "voip",
+    tags: ["Headless Commerce", "ERP Integration"],
   },
   {
     id: 3,
     quote:
-      "SmartyCraft designed and deployed our HIPAA-compliant telemedicine platform with precision. The real-time patient-provider telemetry works flawlessly across all mobile devices.",
+      "Our live park telemetry and predictive wait-time models now serve over a million visitors reliably across iOS and Android.",
     author: "Elena Rostova",
-    role: "Director of Technology, MediSync Health",
+    role: "Director of Technology, MouseWait",
     image:
       "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80",
-    alt: "Healthcare software team",
+    fallbackImage:
+      "https://placehold.co/600x800/18181b/ffffff?text=MouseWait",
+    alt: "Mobile software engineering team",
     caseStudyKey: "mousewait",
+    tags: ["ML Forecasting", "iOS & Android"],
   },
   {
     id: 4,
     quote:
-      "From database indexing to edge storefront caching, SmartyCraft rebuilt our distributed e-commerce architecture to survive 10x traffic spikes during Black Friday without a single bottleneck.",
+      "SmartyCraft unified our distributed sprint analytics and resource forecasting into a fast, clear workspace our teams rely on daily.",
     author: "Jonathan Reed",
-    role: "CTO & Co-Founder, Omnify Retail",
+    role: "CTO & Co-Founder, TeamSync",
     image:
       "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80",
-    alt: "E-commerce engineering team",
+    fallbackImage:
+      "https://placehold.co/600x800/18181b/ffffff?text=TeamSync",
+    alt: "Product engineering team",
     caseStudyKey: "teamsync",
+    tags: ["Next.js", "Predictive Analytics"],
   },
   {
     id: 5,
     quote:
-      "SmartyCraft engineered an intelligent RAG pipeline and agentic workflow orchestration for our enterprise clients. Their mastery of both backend scalability and modern UI design is unmatched.",
+      "They engineered real-time call routing, live sentiment intelligence, and instant CRM sync with a rare balance of speed and reliability.",
     author: "Alexander Wright",
-    role: "VP of Product, NexusAI",
+    role: "VP of Product, NextCall",
     image:
       "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80",
+    fallbackImage:
+      "https://placehold.co/600x800/18181b/ffffff?text=NextCall",
     alt: "AI engineering team",
     caseStudyKey: "nextcall",
+    tags: ["Generative AI", "WebRTC & CRM"],
   },
 ];
 
@@ -424,6 +481,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Most AI prototypes never reach production. Here is the practical playbook we use to take AI features from a demo to a dependable part of the product.",
     image:
       "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1400&q=80",
+    fallbackImage:
+      "https://placehold.co/1200x760/09090b/38bdf8?text=Building+AI+Native+Products",
   },
   {
     id: 1,
@@ -433,6 +492,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Picking a stack is a business decision, not a popularity contest. A simple framework for choosing technology you will still be happy with in three years.",
     image:
       "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=1400&q=80",
+    fallbackImage:
+      "https://placehold.co/1200x760/0f172a/ffffff?text=Choosing+the+Right+Tech+Stack",
   },
   {
     id: 2,
@@ -442,6 +503,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Dashboards fail when they show everything and answer nothing. These design principles help users find what matters in seconds.",
     image:
       "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
+    fallbackImage:
+      "https://placehold.co/1200x760/0f172a/38bdf8?text=UX+Principles+for+SaaS+Dashboards",
   },
   {
     id: 3,
@@ -451,6 +514,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Should you build once with a cross-platform framework or go fully native? A clear look at the trade-offs for startups and growing businesses.",
     image:
       "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1400&q=80",
+    fallbackImage:
+      "https://placehold.co/1200x760/0f172a/ffffff?text=Cross-Platform+vs+Native+Mobile",
   },
   {
     id: 4,
@@ -460,45 +525,59 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Shipping often should not mean breaking often. The DevOps habits that make deployments boring, which is exactly what you want.",
     image:
       "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1400&q=80",
+    fallbackImage:
+      "https://placehold.co/1200x760/0f172a/38bdf8?text=Cloud+%26+DevOps+Practices",
   },
 ];
 
-export const FOOTER_SERVICES = [
-  "AI & Machine Learning",
-  "Web Development",
-  "Mobile App Development",
-  "UI/UX Designer",
-  "E-Commerce Solution",
-  "Cloud & DevOps",
-  "ERP & Enterprise Systems",
-  "FinTech & Digital Banking",
-  "CRM & Workflow Automation",
+export const FOOTER_SERVICES: FooterServiceLink[] = [
+  { label: "AI & Machine Learning", href: "#ai-ml" },
+  { label: "Web Development", href: "#web-dev" },
+  { label: "Mobile App Development", href: "#mobile-dev" },
+  { label: "UI/UX Design", href: "#ui-ux" },
+  { label: "E-Commerce Solutions", href: "#ecommerce" },
+  { label: "Cloud & DevOps", href: "#projects", topic: "Cloud & DevOps" },
+  {
+    label: "ERP & Enterprise Systems",
+    href: "#projects",
+    topic: "ERP & Enterprise Systems",
+  },
+  {
+    label: "FinTech & Digital Banking",
+    href: "#projects",
+    topic: "FinTech & Digital Banking",
+  },
+  {
+    label: "CRM & Workflow Automation",
+    href: "#projects",
+    topic: "CRM & Workflow Automation",
+  },
 ];
 
-export const SOCIAL_LINKS = [
+export const SOCIAL_LINKS: SocialLinkItem[] = [
   {
     name: "Facebook",
     href: "https://www.facebook.com/smartycraftllc",
-    iconClass: "fab fa-facebook-f",
+    icon: "facebook",
   },
   {
     name: "LinkedIn",
-    href: "https://www.linkedin.com/company/smartycraftllc/dashboard/",
-    iconClass: "fab fa-linkedin-in",
+    href: "https://www.linkedin.com/company/smartycraftllc/",
+    icon: "linkedin",
   },
   {
     name: "X (Twitter)",
     href: "https://x.com/smartycraftllc",
-    iconClass: "fa-brands fa-x-twitter",
+    icon: "x",
   },
   {
     name: "Instagram",
     href: "https://www.instagram.com/smartycraftllc",
-    iconClass: "fab fa-instagram",
+    icon: "instagram",
   },
   {
     name: "YouTube",
     href: "https://www.youtube.com/@smartycraftllc",
-    iconClass: "fab fa-youtube",
+    icon: "youtube",
   },
 ];

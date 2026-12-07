@@ -21,9 +21,13 @@ export default function CaseStudyModal({
   return (
     <div
       id="casestudy-modal"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
       className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
+      aria-labelledby="casestudy-modal-title"
     >
       <div className="relative w-full max-w-2xl rounded-2xl bg-white text-zinc-900 overflow-hidden shadow-2xl border border-zinc-200">
         <button
@@ -51,13 +55,19 @@ export default function CaseStudyModal({
             src={data.image}
             alt={data.title}
             className="w-full h-full object-cover"
+            onError={(e) => {
+              e.currentTarget.src = data.fallbackImage;
+            }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
           <div className="absolute bottom-4 left-6">
             <span className="text-xs font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-sky-500 text-white font-semibold">
               {data.category}
             </span>
-            <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-white mt-2">
+            <h3
+              id="casestudy-modal-title"
+              className="font-heading text-2xl sm:text-3xl font-extrabold text-white mt-2"
+            >
               {data.title}
             </h3>
           </div>

@@ -1,3 +1,5 @@
+import FallbackImage from "./FallbackImage";
+
 export default function AboutSplitSection() {
   return (
     <section
@@ -46,15 +48,12 @@ export default function AboutSplitSection() {
           </div>
 
           <div className="relative min-h-[380px] overflow-hidden lg:min-h-0 rounded-t-2xl lg:rounded-none">
-            <img
+            <FallbackImage
               alt="Mobile app interface on a phone"
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover object-center"
               src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1400&q=90"
-              onError={(e) => {
-                e.currentTarget.src =
-                  "https://placehold.co/1200x900/18181b/ffffff?text=SmartyCraft+Product+Design";
-              }}
+              fallbackSrc="https://placehold.co/1200x900/18181b/ffffff?text=SmartyCraft+Product+Design"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/40 via-transparent to-transparent lg:from-[#0a0a0a]/25" />
           </div>

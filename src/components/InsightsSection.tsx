@@ -17,8 +17,13 @@ export default function InsightsSection({ onOpenConsultation }: InsightsSectionP
     const card = cardRefs.current[idx];
     if (!carousel || !card) return;
 
+    const targetLeft =
+      card.getBoundingClientRect().left -
+      carousel.getBoundingClientRect().left +
+      carousel.scrollLeft;
+
     carousel.scrollTo({
-      left: card.offsetLeft - carousel.offsetLeft,
+      left: targetLeft,
       behavior: "smooth",
     });
     setActiveDot(idx);
@@ -28,13 +33,19 @@ export default function InsightsSection({ onOpenConsultation }: InsightsSectionP
     const carousel = carouselRef.current;
     if (!carousel) return;
 
-    const scrollLeft = carousel.scrollLeft;
+    const maxScrollLeft = carousel.scrollWidth - carousel.clientWidth;
+    if (maxScrollLeft > 0 && carousel.scrollLeft >= maxScrollLeft - 4) {
+      setActiveDot(BLOG_ARTICLES.length - 1);
+      return;
+    }
+
+    const carouselLeft = carousel.getBoundingClientRect().left;
     let closestIdx = 0;
     let minDiff = Infinity;
 
     cardRefs.current.forEach((card, idx) => {
       if (!card) return;
-      const diff = Math.abs(card.offsetLeft - carousel.offsetLeft - scrollLeft);
+      const diff = Math.abs(card.getBoundingClientRect().left - carouselLeft);
       if (diff < minDiff) {
         minDiff = diff;
         closestIdx = idx;
@@ -88,10 +99,18 @@ export default function InsightsSection({ onOpenConsultation }: InsightsSectionP
                   loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   src={article.image}
+                  onError={(e) => {
+                    e.currentTarget.src = article.fallbackImage;
+                  }}
                 />
               </a>
               <div className="pt-3.5">
-                <p className="mb-1.5 text-sm font-bold text-zinc-950">{article.category}</p>
+                <p className="mb-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-sky-600">
+                  {article.category}
+                </p>
+                <h3 className="mb-1.5 font-heading text-base font-bold leading-snug text-zinc-950 sm:text-lg">
+                  {article.title}
+                </h3>
                 <p className="line-clamp-3 text-xs leading-[1.45] text-zinc-500 sm:text-[13.5px]">
                   {article.excerpt}
                 </p>
@@ -109,7 +128,8 @@ export default function InsightsSection({ onOpenConsultation }: InsightsSectionP
               key={article.id}
               type="button"
               onClick={() => handleDotClick(idx)}
-              aria-label={`Show article ${idx + 1}`}
+              aria-label={`Show article ${idx + 1}: ${article.title}`}
+              aria-pressed={idx === activeDot}
               className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                 idx === activeDot
                   ? "w-10 bg-black"

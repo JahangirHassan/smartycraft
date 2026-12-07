@@ -15,11 +15,12 @@ interface SkyBlob {
   color: string;
 }
 
-function ClientLogosSet() {
+function ClientLogosSet({ hidden = false }: { hidden?: boolean }) {
+  const logoFont = "var(--font-plus-jakarta-sans), sans-serif";
   return (
-    <>
+    <div aria-hidden={hidden || undefined} className="contents">
       <div className="h-6 sm:h-7 md:h-8 w-28 sm:w-32 shrink-0 flex items-center justify-center opacity-80 hover:opacity-100 transition-opacity text-white">
-        <svg className="h-6 w-auto" viewBox="0 0 140 32" fill="currentColor">
+        <svg className="h-6 w-auto" viewBox="0 0 140 32" fill="currentColor" aria-label={hidden ? undefined : "Nexus"}>
           <path d="M8 24V8h4l8 10V8h4v16h-4l-8-10v10H8zm26-8c0-4.8 3.6-8.3 8.4-8.3 4.8 0 8.2 3.5 8.2 8.3 0 .5-.1 1-.1 1.4H38.2c.4 2.1 2.1 3.4 4.3 3.4 1.8 0 3.1-.7 3.9-1.9l3.1 2c-1.5 2.1-3.9 3.3-7.1 3.3-4.9 0-8.4-3.4-8.4-8.2zm4.3-1.4h8.2c-.3-2-1.8-3.3-4.1-3.3-2.2 0-3.7 1.3-4.1 3.3zM53 8h4.5l3.5 5.3L64.5 8H69l-5.7 7.8L69.3 24h-4.6l-3.7-5.5-3.7 5.5h-4.5l6-8.2L53 8zm19 0h4v9.4c0 2.2 1.3 3.5 3.3 3.5s3.3-1.3 3.3-3.5V8h4v9.5c0 4.3-2.9 6.8-7.3 6.8s-7.3-2.5-7.3-6.8V8zm18 13.5l2.4-2.7c1.4 1.3 3.1 2 4.9 2 1.6 0 2.5-.6 2.5-1.6 0-1.1-1.1-1.5-3.2-2-3.4-.8-5.9-1.9-5.9-5 0-3 2.6-5 6.3-5 2.6 0 4.9.8 6.6 2.2l-2.2 2.8c-1.3-1-2.8-1.6-4.4-1.6-1.5 0-2.3.6-2.3 1.5 0 1 1 1.4 3.1 1.9 3.5.8 6 2 6 5.1 0 3.2-2.7 5.2-6.6 5.2-2.9 0-5.4-.9-7.2-2.8z" />
         </svg>
       </div>
@@ -30,7 +31,7 @@ function ClientLogosSet() {
           <text
             x="28"
             y="22"
-            fontFamily="Plus Jakarta Sans, sans-serif"
+            fontFamily={logoFont}
             fontWeight="800"
             fontSize="17"
             letterSpacing="1.5"
@@ -45,7 +46,7 @@ function ClientLogosSet() {
           <text
             x="27"
             y="22"
-            fontFamily="Plus Jakarta Sans, sans-serif"
+            fontFamily={logoFont}
             fontWeight="700"
             fontSize="17"
             letterSpacing="1"
@@ -61,7 +62,7 @@ function ClientLogosSet() {
           <text
             x="26"
             y="22"
-            fontFamily="Plus Jakarta Sans, sans-serif"
+            fontFamily={logoFont}
             fontWeight="800"
             fontSize="17"
             letterSpacing="1.2"
@@ -76,7 +77,7 @@ function ClientLogosSet() {
           <text
             x="27"
             y="22"
-            fontFamily="Plus Jakarta Sans, sans-serif"
+            fontFamily={logoFont}
             fontWeight="800"
             fontSize="17"
             letterSpacing="1"
@@ -91,7 +92,7 @@ function ClientLogosSet() {
           <text
             x="27"
             y="22"
-            fontFamily="Plus Jakarta Sans, sans-serif"
+            fontFamily={logoFont}
             fontWeight="700"
             fontSize="17"
             letterSpacing="1.5"
@@ -107,7 +108,7 @@ function ClientLogosSet() {
           <text
             x="32"
             y="22"
-            fontFamily="Plus Jakarta Sans, sans-serif"
+            fontFamily={logoFont}
             fontWeight="800"
             fontSize="16.5"
             letterSpacing="1"
@@ -127,7 +128,7 @@ function ClientLogosSet() {
           <text
             x="29"
             y="22"
-            fontFamily="Plus Jakarta Sans, sans-serif"
+            fontFamily={logoFont}
             fontWeight="800"
             fontSize="17"
             letterSpacing="2"
@@ -136,7 +137,7 @@ function ClientLogosSet() {
           </text>
         </svg>
       </div>
-    </>
+    </div>
   );
 }
 
@@ -243,8 +244,6 @@ export default function HeroSection({ onOpenConsultation }: HeroSectionProps) {
         <canvas
           ref={canvasRef}
           id="sky-canvas"
-          role="img"
-          aria-label="Blue sky"
           className="absolute inset-0 block w-full h-full"
         />
         <div className="sky-grain absolute inset-0 pointer-events-none" />
@@ -312,7 +311,7 @@ export default function HeroSection({ onOpenConsultation }: HeroSectionProps) {
       <div className="relative z-10 w-[94%] sm:w-[90%] md:w-[87%] max-w-8xl mx-auto mt-8 sm:mt-10 pt-2 pb-2 overflow-hidden">
         <div className="animate-marquee gap-10 sm:gap-14 md:gap-16 items-center">
           <ClientLogosSet />
-          <ClientLogosSet />
+          <ClientLogosSet hidden />
         </div>
       </div>
     </section>

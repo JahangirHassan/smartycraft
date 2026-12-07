@@ -138,7 +138,8 @@ export default function TestimonialsSection({
           <div>
             <div className="mb-3 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">
               <span className="text-white font-semibold">
-                0{activeIndex + 1} / 0{TESTIMONIALS.length}
+                {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                {String(TESTIMONIALS.length).padStart(2, "0")}
               </span>
               <span className="h-px w-8 bg-white/25" />
               <span>Client Partnerships</span>
@@ -243,7 +244,7 @@ export default function TestimonialsSection({
                         <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
                         <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
                       </svg>
-                      <p className="line-clamp-4 text-lg sm:text-2xl lg:text-[25px] font-medium leading-[1.18] tracking-tight">
+                      <p className="text-base sm:text-xl lg:text-[22px] font-medium leading-[1.28] tracking-tight">
                         {item.quote}
                       </p>
                     </div>
@@ -267,17 +268,22 @@ export default function TestimonialsSection({
                       loading="lazy"
                       className="w-full h-full object-cover grayscale"
                       src={item.image}
+                      onError={(e) => {
+                        e.currentTarget.src = item.fallbackImage;
+                      }}
                     />
                   </div>
                 </div>
                 <div className="mt-3 flex items-center justify-between gap-3 border-t border-zinc-100 px-1 pt-3 sm:mt-4 sm:px-0">
-                  <div className="flex min-w-0 gap-2">
-                    <span className="truncate rounded-full border border-zinc-200 px-3 py-1 text-[10px] font-medium text-zinc-600">
-                      Product strategy
-                    </span>
-                    <span className="rounded-full border border-zinc-200 px-3 py-1 text-[10px] font-medium text-zinc-600">
-                      Design &amp; development
-                    </span>
+                  <div className="flex min-w-0 flex-wrap gap-2">
+                    {item.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="truncate rounded-full border border-zinc-200 px-3 py-1 text-[10px] font-medium text-zinc-600"
+                      >
+                        {tag}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </article>
@@ -297,6 +303,8 @@ export default function TestimonialsSection({
                 <button
                   key={item.id}
                   type="button"
+                  role="tab"
+                  aria-selected={isSelected}
                   onClick={() => scrollToTestimonial(idx)}
                   aria-label={`Go to testimonial ${idx + 1}`}
                   className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${

@@ -22,10 +22,20 @@ export default function Navbar({
     const handleScroll = () => {
       setScrolled(window.scrollY > 24);
 
+      const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40;
+      if (nearBottom) {
+        setActiveSection("contact");
+        return;
+      }
+
       let current = "hero-section";
       for (const link of NAV_LINKS) {
         const el = document.getElementById(link.id);
-        if (el && window.scrollY >= el.offsetTop - 220) {
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        if (window.scrollY >= top - 220) {
           current = link.id;
         }
       }
@@ -43,7 +53,7 @@ export default function Navbar({
         id="main-header"
         className={`fixed left-0 right-0 top-0 z-50 flex items-center transition-all duration-300 h-20 sm:h-24 ${
           scrolled
-            ? " backdrop-blur-md border-b border-zinc-200/70 shadow-xs"
+            ? "bg-[#faf9f5]/90 backdrop-blur-md border-b border-zinc-200/70 shadow-xs"
             : "bg-transparent"
         }`}
       >
@@ -114,6 +124,8 @@ export default function Navbar({
             id="mobile-menu-open"
             type="button"
             onClick={() => onSetDrawerOpen(true)}
+            aria-expanded={drawerOpen}
+            aria-controls="mobile-drawer"
             className="lg:hidden transition-colors cursor-pointer text-slate-950 hover:text-black p-2 rounded-lg"
             aria-label="Toggle Menu"
           >
@@ -180,6 +192,7 @@ export default function Navbar({
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
+                  aria-hidden="true"
                 >
                   <path d="M18 6 6 18" />
                   <path d="m6 6 12 12" />
@@ -187,21 +200,24 @@ export default function Navbar({
               </button>
             </div>
 
-            <nav className="flex flex-col gap-1">
-              {NAV_LINKS.map((item, idx) => (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  onClick={() => onSetDrawerOpen(false)}
-                  className={`text-2xl font-semibold py-4 border-b border-zinc-200/70 transition-all duration-300 ${
-                    idx === 0
-                      ? "text-slate-950 pl-2"
-                      : "text-zinc-600 hover:text-slate-950 hover:pl-2"
-                  }`}
-                >
-                  {item.label}
-                </a>
-              ))}
+            <nav className="flex flex-col gap-1" aria-label="Mobile Navigation">
+              {NAV_LINKS.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    onClick={() => onSetDrawerOpen(false)}
+                    className={`text-2xl font-semibold py-4 border-b border-zinc-200/70 transition-all duration-300 ${
+                      isActive
+                        ? "text-slate-950 pl-2"
+                        : "text-zinc-600 hover:text-slate-950 hover:pl-2"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
             </nav>
 
             <div className="mt-auto pb-8">
@@ -224,6 +240,7 @@ export default function Navbar({
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
+                  aria-hidden="true"
                 >
                   <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
                   <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" />
