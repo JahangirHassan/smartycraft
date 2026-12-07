@@ -53,7 +53,7 @@ export default function Navbar({
         id="main-header"
         className={`fixed left-0 right-0 top-0 z-50 flex items-center transition-all duration-300 h-20 sm:h-24 ${
           scrolled
-            ? "bg-[#faf9f5]/90 backdrop-blur-md border-b border-zinc-200/70 shadow-xs"
+            ? " backdrop-blur-md border-b border-zinc-200/70 shadow-xs"
             : "bg-transparent"
         }`}
       >
@@ -62,7 +62,10 @@ export default function Navbar({
             <BrandLogo variant="darkText" size="md" />
           </a>
 
-          <nav className="hidden lg:flex items-center gap-6 xl:gap-8" aria-label="Primary Navigation">
+          <nav
+            className="hidden lg:flex items-center gap-6 xl:gap-8"
+            aria-label="Primary Navigation"
+          >
             {NAV_LINKS.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -153,7 +156,9 @@ export default function Navbar({
       <div
         id="mobile-drawer"
         className={`fixed inset-0 z-[60] lg:hidden transition-opacity duration-300 ${
-          drawerOpen ? "visible pointer-events-auto opacity-100" : "invisible pointer-events-none opacity-0"
+          drawerOpen
+            ? "visible pointer-events-auto opacity-100"
+            : "invisible pointer-events-none opacity-0"
         }`}
       >
         <div
